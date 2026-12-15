@@ -1,5 +1,5 @@
 <template>
-  <div class="flex min-h-[calc(100vh-4rem)] flex-col justify-center">
+  <div class="flex flex-1 flex-col">
     <HomeHero />
   </div>
 </template>
