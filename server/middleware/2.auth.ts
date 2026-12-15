@@ -1,9 +1,13 @@
 import { timingSafeEqual } from 'node:crypto'
 
 const ADMIN_ONLY_ROUTES = /^\/api\/(?:backup|link\/migration\/run|link\/owner|link\/owners)\/?$/
+const PUBLIC_ROUTES = /^\/api\/github-stats\/?$/
 
 export default eventHandler(async (event) => {
   if (!event.path.startsWith('/api/'))
+    return
+
+  if (PUBLIC_ROUTES.test(getRequestURL(event).pathname))
     return
 
   const token = getHeader(event, 'Authorization')?.replace(/^Bearer\s+/, '')
