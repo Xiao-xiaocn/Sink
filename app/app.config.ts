@@ -1,10 +1,8 @@
 export default defineAppConfig({
   title: 'Sink',
   documentation: 'https://docs.sink.cool',
-  github: 'https://github.com/miantiao-me/sink',
+  github: 'https://github.com/Xiao-xiaocn/Sink',
   coffee: 'https://sink.cool/coffee',
-  twitter: 'https://sink.cool/x',
-  telegram: 'https://sink.cool/telegram',
   description: 'A Simple / Speedy / Secure Link Shortener with Analytics, 100% run on Cloudflare.',
   image: 'https://sink.cool/banner.png',
   previewTTL: 300, // 5 minutes

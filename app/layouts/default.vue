@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ExternalLink, Menu, Star } from '@lucide/vue'
 import NumberFlow from '@number-flow/vue'
-import { GitHubIcon, TelegramIcon, XIcon } from 'vue3-simple-icons'
+import { GitHubIcon } from 'vue3-simple-icons'
 import {
   NavigationMenu,
   NavigationMenuItem,
@@ -18,7 +18,7 @@ import {
 } from '@/components/ui/sheet'
 
 const mobileMenuOpen = shallowRef(false)
-const { title, documentation, telegram, twitter, github } = useAppConfig()
+const { title, documentation, github } = useAppConfig()
 const { rawStats } = useGithubStats()
 
 function closeMobileMenu() {
@@ -255,99 +255,5 @@ function closeMobileMenu() {
     >
       <slot />
     </main>
-
-    <!-- Footer -->
-    <footer
-      class="
-        border-t bg-background pt-8 pb-[calc(2rem+env(safe-area-inset-bottom))]
-        text-foreground
-      "
-    >
-      <div class="mx-auto max-w-6xl px-6">
-        <div
-          class="
-            flex flex-col items-center gap-6 pt-2
-            md:flex-row md:justify-between
-          "
-        >
-          <NuxtLink
-            to="/"
-            :title="title"
-            :aria-label="$t('layouts.links.home_aria_label')"
-            class="block size-fit"
-          >
-            <div class="flex items-center space-x-2">
-              <span
-                class="flex size-8 items-center justify-center rounded-full"
-              >
-                <img
-                  src="/sink.png"
-                  :alt="`${title} Logo`"
-                  width="32"
-                  height="32"
-                  loading="lazy"
-                  class="size-full rounded-full"
-                >
-              </span>
-              <span class="text-xl font-black">{{ title }}</span>
-            </div>
-          </NuxtLink>
-
-          <nav
-            :aria-label="$t('layouts.links.resources_aria_label')"
-            class="flex flex-wrap justify-center gap-2 text-sm"
-          >
-            <Button
-              v-if="twitter"
-              as-child
-              variant="ghost"
-              size="icon"
-            >
-              <a
-                :href="twitter"
-                target="_blank"
-                rel="noopener noreferrer"
-                :title="$t('layouts.footer.social.twitter')"
-                :aria-label="$t('layouts.footer.social.twitter')"
-              >
-                <XIcon aria-hidden="true" />
-              </a>
-            </Button>
-            <Button
-              v-if="telegram"
-              as-child
-              variant="ghost"
-              size="icon"
-            >
-              <a
-                :href="telegram"
-                target="_blank"
-                rel="noopener noreferrer"
-                :title="$t('layouts.footer.social.telegram')"
-                :aria-label="$t('layouts.footer.social.telegram')"
-              >
-                <TelegramIcon aria-hidden="true" />
-              </a>
-            </Button>
-            <Button
-              v-if="github"
-              as-child
-              variant="ghost"
-              size="icon"
-            >
-              <a
-                :href="github"
-                target="_blank"
-                rel="noopener noreferrer"
-                :title="$t('layouts.footer.social.github')"
-                :aria-label="$t('layouts.footer.social.github')"
-              >
-                <GitHubIcon aria-hidden="true" />
-              </a>
-            </Button>
-          </nav>
-        </div>
-      </div>
-    </footer>
   </div>
 </template>
