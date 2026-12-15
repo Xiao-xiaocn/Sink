@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowRight, Search } from 'lucide-vue-next'
+import { ArrowRight, Search } from '@lucide/vue'
 
 const slug = ref('')
 const requestUrl = useRequestURL()
